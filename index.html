@@ -15,6 +15,7 @@ h1{font-size:22px;margin:0 0 2px}
 section{margin:0 0 16px}
 h2{font-size:17px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #e2e6ea}
 figure{margin:0 0 10px}
+figure a{display:block}
 figure img{width:100%;height:auto;display:block;border:1px solid #dfe4e9;border-radius:10px;background:#fff}
 .empty{color:#55616d;background:#fff;border:1px dashed #cfd5db;border-radius:10px;padding:18px;text-align:center}
 </style>
@@ -23,6 +24,7 @@ figure img{width:100%;height:auto;display:block;border:1px solid #dfe4e9;border-
 <h1>حضور اليوم</h1>
 <p class="date" id="d">…</p>
 <p class="upd" id="u"></p>
+<p class="upd" style="margin:-10px 0 14px">اضغط على الصورة لتكبيرها والزوم بإصبعين.</p>
 <div id="c"></div>
 <script>
 (function(){
@@ -34,7 +36,7 @@ figure img{width:100%;height:auto;display:block;border:1px solid #dfe4e9;border-
     if(!j.periods||!j.periods.length){box.innerHTML='<p class="empty">مفيش سجل حضور لليوم ده.</p>';return}
     box.innerHTML=j.periods.map(function(p){
       return '<section><h2>'+p.name+'</h2>'+p.images.map(function(im){
-        return '<figure><img src="'+im.src+'" alt="غياب '+p.name+'" loading="eager"></figure>'}).join('')+'</section>'
+        return '<figure><a href="'+im.src+'" target="_blank" rel="noopener"><img src="'+im.src+'" alt="'+p.name+'" loading="eager"></a></figure>'}).join('')+'</section>'
     }).join('');
   }
   fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(render)
