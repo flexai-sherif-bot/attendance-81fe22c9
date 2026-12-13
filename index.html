@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Cache-Control" content="no-store, max-age=0">
+<title>حضور اليوم</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:14px 12px 34px;font-family:-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;background:#f4f6f8;color:#15202b;line-height:1.6}
+h1{font-size:22px;margin:0 0 2px}
+.date{color:#55616d;font-size:15px;margin:0}
+.upd{color:#8a949e;font-size:12px;margin:2px 0 16px}
+section{margin:0 0 16px}
+h2{font-size:17px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid #e2e6ea}
+figure{margin:0 0 10px}
+figure img{width:100%;height:auto;display:block;border:1px solid #dfe4e9;border-radius:10px;background:#fff}
+.empty{color:#55616d;background:#fff;border:1px dashed #cfd5db;border-radius:10px;padding:18px;text-align:center}
+</style>
+</head>
+<body>
+<h1>حضور اليوم</h1>
+<p class="date" id="d">…</p>
+<p class="upd" id="u"></p>
+<div id="c"></div>
+<script>
+(function(){
+  var box=document.getElementById('c');
+  function fmt(d){try{return new Date(d+'T00:00:00').toLocaleDateString('ar-SA-u-ca-gregory',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+  function render(j){
+    document.getElementById('d').textContent=fmt(j.date);
+    document.getElementById('u').textContent=j.updated?'آخر تحديث: '+j.updated:'';
+    if(!j.periods||!j.periods.length){box.innerHTML='<p class="empty">مفيش سجل حضور لليوم ده.</p>';return}
+    box.innerHTML=j.periods.map(function(p){
+      return '<section><h2>'+p.name+'</h2>'+p.images.map(function(im){
+        return '<figure><img src="'+im.src+'" alt="غياب '+p.name+'" loading="eager"></figure>'}).join('')+'</section>'
+    }).join('');
+  }
+  fetch('data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(render)
+    .catch(function(){box.innerHTML='<p class="empty">تعذّر تحميل البيانات. جرّب تحديث الصفحة.</p>'});
+})();
+</script>
+</body>
+</html>
