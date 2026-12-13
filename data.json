@@ -1,7 +1,15 @@
 {
  "date": "2026-12-13",
- "updated": "11:11",
+ "updated": "11:45",
  "periods": [
+  {
+   "name": "الحصة السابعة",
+   "images": [
+    {
+     "src": "images/2026-12-13/p7-shot.png?v=00abf84c"
+    }
+   ]
+  },
   {
    "name": "الحصة السادسة",
    "images": [
