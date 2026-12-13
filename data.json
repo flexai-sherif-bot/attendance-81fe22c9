@@ -1,7 +1,15 @@
 {
  "date": "2026-12-13",
- "updated": "09:26",
+ "updated": "09:59",
  "periods": [
+  {
+   "name": "الحصة الرابعة",
+   "images": [
+    {
+     "src": "images/2026-12-13/p4-shot.png?v=a403553b"
+    }
+   ]
+  },
   {
    "name": "الحصة الثالثة",
    "images": [
