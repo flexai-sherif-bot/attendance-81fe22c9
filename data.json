@@ -1,1 +1,14 @@
-{"date": "2026-12-13", "updated": "", "periods": []}
+{
+ "date": "2026-12-13",
+ "updated": "09:20",
+ "periods": [
+  {
+   "name": "الحصة الثالثة",
+   "images": [
+    {
+     "src": "images/2026-12-13/p3-absent-1.png"
+    }
+   ]
+  }
+ ]
+}
